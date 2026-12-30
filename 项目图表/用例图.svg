@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="SimSun, 'Microsoft YaHei', serif">
+  <rect x="0" y="0" width="760" height="440" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000">自然音乐歌单系统 · 用例图</text>
+
+  <!-- 系统边界 -->
+  <rect x="150" y="55" width="560" height="345" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <text x="166" y="78" font-size="12" fill="#000000">自然之音 · 歌单推荐与收藏系统</text>
+
+  <!-- 参与者：游客 -->
+  <g stroke="#000000" stroke-width="1.5" fill="none">
+    <circle cx="65" cy="150" r="11"/>
+    <line x1="65" y1="161" x2="65" y2="195"/>
+    <line x1="45" y1="174" x2="85" y2="174"/>
+    <line x1="65" y1="195" x2="50" y2="218"/>
+    <line x1="65" y1="195" x2="80" y2="218"/>
+  </g>
+  <text x="65" y="240" text-anchor="middle" font-size="13" fill="#000000">游客</text>
+
+  <!-- 参与者：注册用户 -->
+  <g stroke="#000000" stroke-width="1.5" fill="none">
+    <circle cx="65" cy="315" r="11"/>
+    <line x1="65" y1="326" x2="65" y2="360"/>
+    <line x1="45" y1="339" x2="85" y2="339"/>
+    <line x1="65" y1="360" x2="50" y2="383"/>
+    <line x1="65" y1="360" x2="80" y2="383"/>
+  </g>
+  <text x="65" y="405" text-anchor="middle" font-size="13" fill="#000000">注册用户</text>
+
+  <!-- 用例椭圆 -->
+  <g fill="#ffffff" stroke="#000000" stroke-width="1.2">
+    <ellipse cx="270" cy="110" rx="72" ry="20"/>
+    <ellipse cx="430" cy="110" rx="72" ry="20"/>
+    <ellipse cx="590" cy="110" rx="72" ry="20"/>
+
+    <ellipse cx="270" cy="185" rx="72" ry="20"/>
+    <ellipse cx="430" cy="185" rx="72" ry="20"/>
+    <ellipse cx="590" cy="185" rx="72" ry="20"/>
+
+    <ellipse cx="270" cy="260" rx="72" ry="20"/>
+    <ellipse cx="430" cy="260" rx="72" ry="20"/>
+    <ellipse cx="590" cy="260" rx="72" ry="20"/>
+
+    <ellipse cx="350" cy="340" rx="78" ry="20"/>
+    <ellipse cx="550" cy="340" rx="78" ry="20"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#000000">
+    <text x="270" y="114">注册</text>
+    <text x="430" y="114">登录 / 退出</text>
+    <text x="590" y="114">浏览歌单</text>
+    <text x="270" y="189">关键词检索</text>
+    <text x="430" y="189">歌单详情</text>
+    <text x="590" y="189">在线播放</text>
+    <text x="270" y="264">标签墙 / 筛选</text>
+    <text x="430" y="264">新增歌单</text>
+    <text x="590" y="264">首页推荐</text>
+    <text x="350" y="344">收藏 / 取消收藏</text>
+    <text x="550" y="344">我的收藏</text>
+  </g>
+
+  <!-- 关联线：游客 -->
+  <g stroke="#000000" stroke-width="1" fill="none">
+    <line x1="88" y1="168" x2="198" y2="112"/>
+    <line x1="88" y1="174" x2="358" y2="112"/>
+    <line x1="88" y1="180" x2="518" y2="112"/>
+    <line x1="88" y1="186" x2="198" y2="185"/>
+    <line x1="88" y1="192" x2="358" y2="185"/>
+    <line x1="88" y1="198" x2="518" y2="185"/>
+    <line x1="88" y1="204" x2="198" y2="260"/>
+    <line x1="88" y1="210" x2="358" y2="260"/>
+    <line x1="88" y1="216" x2="518" y2="260"/>
+  </g>
+
+  <!-- 关联线：注册用户（继承游客全部用例 + 收藏） -->
+  <g stroke="#000000" stroke-width="1" fill="none">
+    <line x1="88" y1="332" x2="272" y2="340"/>
+    <line x1="88" y1="338" x2="472" y2="340"/>
+  </g>
+  <!-- 泛化箭头：注册用户 -> 游客 -->
+  <g stroke="#000000" stroke-width="1.2" fill="none">
+    <line x1="65" y1="304" x2="65" y2="250"/>
+    <polygon points="65,250 60,260 70,260" fill="#000000"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" font-family="SimSun, 'Microsoft YaHei', serif">
+  <rect x="0" y="0" width="720" height="480" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000">MVC 分层架构图</text>
+
+  <!-- 浏览器 -->
+  <rect x="250" y="46" width="220" height="42" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="360" y="72" text-anchor="middle" font-size="14" fill="#000000">浏览器（HTTP 请求 / 响应）</text>
+
+  <line x1="360" y1="88" x2="360" y2="112" stroke="#000000" stroke-width="1.5"/>
+  <polygon points="360,112 355,104 365,104" fill="#000000"/>
+
+  <!-- View 层 -->
+  <rect x="90" y="116" width="540" height="58" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="110" y="140" font-size="14" font-weight="bold" fill="#000000">表示层 View（src/main/webapp）</text>
+  <text x="110" y="160" font-size="12" fill="#000000">JSP + JSTL · CSS · JS（nature-player.js 在线播放） · WEB-INF/web.xml</text>
+
+  <!-- 箭头 View -> Controller -->
+  <line x1="360" y1="174" x2="360" y2="206" stroke="#000000" stroke-width="1.5"/>
+  <polygon points="360,206 355,198 365,198" fill="#000000"/>
+  <text x="372" y="194" font-size="11" fill="#000000">请求 + CSRF Token</text>
+
+  <!-- Filter 层 -->
+  <rect x="90" y="210" width="540" height="46" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="110" y="232" font-size="13" font-weight="bold" fill="#000000">过滤器（com.demo.util.CsrfFilter）</text>
+  <text x="110" y="249" font-size="11" fill="#000000">Token 下发 / 写请求校验 / 登录退出轮换</text>
+
+  <line x1="360" y1="256" x2="360" y2="282" stroke="#000000" stroke-width="1.5"/>
+  <polygon points="360,282 355,274 365,274" fill="#000000"/>
+
+  <!-- Controller 层 -->
+  <rect x="90" y="286" width="540" height="58" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="110" y="310" font-size="14" font-weight="bold" fill="#000000">控制层 Controller（com.demo.servlet）</text>
+  <text x="110" y="330" font-size="12" fill="#000000">Login · Register · Logout · Playlist · Collect · Tag Servlet（参数校验 / 会话 / 权限）</text>
+
+  <!-- 箭头 Controller -> DAO -->
+  <line x1="360" y1="344" x2="360" y2="376" stroke="#000000" stroke-width="1.5"/>
+  <polygon points="360,376 355,368 365,368" fill="#000000"/>
+  <text x="372" y="364" font-size="11" fill="#000000">调用实体 / DAO</text>
+
+  <!-- Model 层 -->
+  <rect x="90" y="380" width="540" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="110" y="404" font-size="14" font-weight="bold" fill="#000000">模型层 Model（com.demo.dao / com.demo.entity / com.demo.util）</text>
+  <text x="110" y="424" font-size="12" fill="#000000">UserDao · TagDao · PlaylistDao · CollectDao ｜ User · Tag · Playlist · UserCollect ｜ DBUtil · PasswordUtil</text>
+
+  <!-- 数据库 -->
+  <line x1="360" y1="440" x2="360" y2="458" stroke="#000000" stroke-width="1.5"/>
+  <polygon points="360,458 355,450 365,450" fill="#000000"/>
+  <text x="360" y="476" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">MySQL 9.7 · song_db（JDBC / PreparedStatement）</text>
+</svg>

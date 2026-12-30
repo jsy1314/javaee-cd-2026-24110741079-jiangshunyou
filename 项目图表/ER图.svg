@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" font-family="SimSun, 'Microsoft YaHei', serif">
+  <rect x="0" y="0" width="720" height="540" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000">E-R 图（实体-联系）</text>
+
+  <!-- 用户实体 -->
+  <rect x="40" y="70" width="175" height="110" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="127" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">用户 t_user</text>
+  <line x1="40" y1="102" x2="215" y2="102" stroke="#000000" stroke-width="1"/>
+  <text x="52" y="122" font-size="11" fill="#000000">PK id : INT</text>
+  <text x="52" y="140" font-size="11" fill="#000000">username : VARCHAR(30) U</text>
+  <text x="52" y="158" font-size="11" fill="#000000">password : VARCHAR(255)</text>
+  <text x="52" y="176" font-size="11" fill="#000000">nickname / create_time</text>
+
+  <!-- 标签实体 -->
+  <rect x="505" y="70" width="175" height="100" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="592" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">标签 t_tag</text>
+  <line x1="505" y1="102" x2="680" y2="102" stroke="#000000" stroke-width="1"/>
+  <text x="517" y="122" font-size="11" fill="#000000">PK id : INT</text>
+  <text x="517" y="140" font-size="11" fill="#000000">name : VARCHAR(30) U</text>
+  <text x="517" y="158" font-size="11" fill="#000000">color : VARCHAR(20)</text>
+
+  <!-- 歌单-标签关联实体（多对多联系） -->
+  <rect x="270" y="205" width="180" height="95" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="360" y="227" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">歌单-标签 t_playlist_tag</text>
+  <line x1="270" y1="237" x2="450" y2="237" stroke="#000000" stroke-width="1"/>
+  <text x="282" y="257" font-size="11" fill="#000000">PK,FK playlist_id : INT</text>
+  <text x="282" y="275" font-size="11" fill="#000000">PK,FK tag_id : INT</text>
+  <text x="282" y="292" font-size="10" fill="#000000">附加标签（多对多）</text>
+
+  <!-- 收藏联系实体 -->
+  <rect x="40" y="360" width="175" height="100" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="127" y="382" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">收藏 t_collect</text>
+  <line x1="40" y1="392" x2="215" y2="392" stroke="#000000" stroke-width="1"/>
+  <text x="52" y="412" font-size="11" fill="#000000">PK id : INT</text>
+  <text x="52" y="430" font-size="11" fill="#000000">FK user_id : INT</text>
+  <text x="52" y="448" font-size="11" fill="#000000">FK playlist_id : INT</text>
+
+  <!-- 歌单实体 -->
+  <rect x="505" y="360" width="175" height="130" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="592" y="382" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">歌单 t_playlist</text>
+  <line x1="505" y1="392" x2="680" y2="392" stroke="#000000" stroke-width="1"/>
+  <text x="517" y="412" font-size="11" fill="#000000">PK id : INT</text>
+  <text x="517" y="430" font-size="11" fill="#000000">title : VARCHAR(100)</text>
+  <text x="517" y="448" font-size="11" fill="#000000">description / creator</text>
+  <text x="517" y="466" font-size="11" fill="#000000">FK tag_id : INT（主标签）</text>
+  <text x="517" y="484" font-size="11" fill="#000000">cover / create_time</text>
+
+  <!-- 用户 - 收藏 (1:N) -->
+  <line x1="127" y1="180" x2="127" y2="360" stroke="#000000" stroke-width="1.5"/>
+  <text x="102" y="235" font-size="12" fill="#000000">1</text>
+  <text x="102" y="320" font-size="12" fill="#000000">N</text>
+  <text x="137" y="278" font-size="11" fill="#000000">收藏</text>
+
+  <!-- 歌单 - 收藏 (1:N) -->
+  <line x1="215" y1="410" x2="505" y2="410" stroke="#000000" stroke-width="1.5"/>
+  <text x="245" y="402" font-size="12" fill="#000000">N</text>
+  <text x="475" y="402" font-size="12" fill="#000000">1</text>
+  <text x="360" y="402" text-anchor="middle" font-size="11" fill="#000000">被收藏</text>
+
+  <!-- 标签 - 歌单 主标签 (1:N) -->
+  <line x1="640" y1="170" x2="640" y2="360" stroke="#000000" stroke-width="1.5"/>
+  <text x="652" y="230" font-size="12" fill="#000000">1</text>
+  <text x="652" y="320" font-size="12" fill="#000000">N</text>
+  <text x="650" y="278" font-size="10" fill="#000000">主标签</text>
+
+  <!-- 标签 - 歌单-标签 (1:N) -->
+  <path d="M505 140 L450 140 L450 225" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <text x="462" y="160" font-size="11" fill="#000000">1</text>
+  <text x="462" y="215" font-size="11" fill="#000000">N</text>
+
+  <!-- 歌单 - 歌单-标签 (1:N) -->
+  <path d="M505 430 L450 430 L450 280" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <text x="462" y="420" font-size="11" fill="#000000">N</text>
+  <text x="462" y="295" font-size="11" fill="#000000">1</text>
+
+  <text x="360" y="522" text-anchor="middle" font-size="11" fill="#000000">说明：PK 主键 · FK 外键 · U 唯一约束；t_collect 与 t_playlist_tag 均为联系实体，分别实现收藏与多标签的多对多联系</text>
+</svg>

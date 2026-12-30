@@ -64,7 +64,10 @@
                                     <div class="card-title">${fn:escapeXml(p.title)}</div>
                                     <div class="card-desc">${fn:escapeXml(p.description)}</div>
                                     <div class="card-foot">
-                                        <span class="tag" style="color:${p.tagColor};">${fn:escapeXml(p.tagName)}</span>
+                                        <div class="tags-inline">
+                                            <c:set var="p" value="${p}"/>
+                                            <%@ include file="/WEB-INF/inc/tags.jsp" %>
+                                        </div>
                                         <span>♡ ${p.collectCount}</span>
                                     </div>
                                 </div>
@@ -101,8 +104,8 @@
 
             <div style="margin-top:44px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--ink-soft);font-size:13.5px;">
                 <strong style="color:var(--ink);">关于标签</strong><br>
-                标签由管理员在数据库 <code>t_tag</code> 表中维护，歌单通过 <code>tag_id</code> 关联到唯一主标签。
-                如果需要多标签（一张歌单挂在多个声音类别下），可以扩展成 <code>t_playlist_tag</code> 中间表，属于后续扩展点。
+                标签由管理员在数据库 <code>t_tag</code> 表中维护。每张歌单有且仅有一个主标签（<code>t_playlist.tag_id</code>），
+                还可勾选多个附加标签（<code>t_playlist_tag</code> 中间表）。按标签筛选与标签墙计数都会同时命中主标签与附加标签。
             </div>
         </c:otherwise>
     </c:choose>
